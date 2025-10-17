@@ -72,18 +72,30 @@ const Navbar = () => {
       </motion.button>
 
       {mobileMenuOpen && (
-        <div className="absolute top-[70px] left-0 w-full bg-black border-b border-gray-800 md:hidden">
+        <motion.div 
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3 }}
+          className="absolute top-[70px] left-0 w-full bg-black border-b border-gray-800 md:hidden"
+        >
           <nav className="flex flex-col p-6 gap-4">
-            <button onClick={() => scrollToSection('hero')} className="dark-nav-link text-left">Home</button>
-            <button onClick={() => scrollToSection('about')} className="dark-nav-link text-left">About</button>
-            <button onClick={() => scrollToSection('services')} className="dark-nav-link text-left">Services</button>
-            <button onClick={() => scrollToSection('projects')} className="dark-nav-link text-left">Projects</button>
-            <button onClick={() => scrollToSection('stack')} className="dark-nav-link text-left">Stack</button>
-            <button onClick={() => scrollToSection('contact')} className="dark-nav-link text-left">Contact</button>
+            {['hero', 'about', 'services', 'projects', 'stack', 'contact'].map((section, index) => (
+              <motion.button
+                key={section}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.3 }}
+                onClick={() => scrollToSection(section)}
+                className="dark-nav-link text-left"
+              >
+                {section.charAt(0).toUpperCase() + section.slice(1)}
+              </motion.button>
+            ))}
           </nav>
-        </div>
+        </motion.div>
       )}
-    </header>
+    </motion.header>
   );
 };
 
