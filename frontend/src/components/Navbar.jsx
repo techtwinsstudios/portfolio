@@ -29,23 +29,47 @@ const Navbar = () => {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className={`dark-header ${scrolled ? 'scrolled' : ''}`}
     >
-      <div className="dark-logo">Tech Twins</div>
+      <motion.div 
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.2, duration: 0.6 }}
+        className="dark-logo"
+      >
+        Tech Twins
+      </motion.div>
       
-      <nav className="dark-nav hidden md:flex">
-        <button onClick={() => scrollToSection('hero')} className="dark-nav-link">Home</button>
-        <button onClick={() => scrollToSection('about')} className="dark-nav-link">About</button>
-        <button onClick={() => scrollToSection('services')} className="dark-nav-link">Services</button>
-        <button onClick={() => scrollToSection('projects')} className="dark-nav-link">Projects</button>
-        <button onClick={() => scrollToSection('stack')} className="dark-nav-link">Stack</button>
-        <button onClick={() => scrollToSection('contact')} className="dark-nav-link">Contact</button>
-      </nav>
+      <motion.nav 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4, duration: 0.6 }}
+        className="dark-nav hidden md:flex"
+      >
+        {['hero', 'about', 'services', 'projects', 'stack', 'contact'].map((section, index) => (
+          <motion.button
+            key={section}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 + index * 0.1, duration: 0.4 }}
+            whileHover={{ y: -3, color: '#FFFFFF' }}
+            onClick={() => scrollToSection(section)}
+            className="dark-nav-link"
+          >
+            {section.charAt(0).toUpperCase() + section.slice(1)}
+          </motion.button>
+        ))}
+      </motion.nav>
 
-      <button 
+      <motion.button 
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.6, duration: 0.4, type: 'spring' }}
+        whileHover={{ scale: 1.1, rotate: 90 }}
+        whileTap={{ scale: 0.9 }}
         className="md:hidden text-white"
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
       >
         {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-      </button>
+      </motion.button>
 
       {mobileMenuOpen && (
         <div className="absolute top-[70px] left-0 w-full bg-black border-b border-gray-800 md:hidden">
