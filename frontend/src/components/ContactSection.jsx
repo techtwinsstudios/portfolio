@@ -158,9 +158,10 @@ const ContactSection = () => {
             whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 255, 209, 0.5)' }}
             whileTap={{ scale: 0.95 }}
             type="submit"
-            className="btn-primary w-full md:w-auto"
+            disabled={loading}
+            className={`btn-primary w-full md:w-auto ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            Send Message
+            {loading ? 'Sending...' : 'Send Message'}
             <Send size={20} />
           </motion.button>
 
@@ -172,7 +173,19 @@ const ContactSection = () => {
               transition={{ type: 'spring', stiffness: 200 }}
               className="text-[#00FFD1] text-center font-medium"
             >
-              Thank you! We'll get back to you soon.
+              ✓ Thank you! We'll get back to you soon.
+            </motion.div>
+          )}
+
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ type: 'spring', stiffness: 200 }}
+              className="text-red-400 text-center font-medium"
+            >
+              ✗ {error}
             </motion.div>
           )}
         </motion.form>
