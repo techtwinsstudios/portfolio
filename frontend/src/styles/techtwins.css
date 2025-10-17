@@ -18,6 +18,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg-primary);
@@ -108,6 +112,12 @@ body {
   height: 80px;
   z-index: 50;
   backdrop-filter: blur(10px);
+  transition: background 0.3s ease;
+}
+
+.dark-header.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  box-shadow: 0 4px 20px rgba(0, 255, 209, 0.1);
 }
 
 .dark-logo {
@@ -115,6 +125,11 @@ body {
   font-weight: 700;
   color: var(--brand-primary);
   letter-spacing: -0.5px;
+  transition: transform 0.3s ease;
+}
+
+.dark-logo:hover {
+  transform: scale(1.05);
 }
 
 .dark-nav {
@@ -128,11 +143,28 @@ body {
   text-decoration: none;
   font-size: 18px;
   font-weight: 400;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+.dark-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-primary);
+  transition: width 0.3s ease;
 }
 
 .dark-nav-link:hover {
   color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.dark-nav-link:hover::after {
+  width: 100%;
 }
 
 .dark-nav-link.active {
@@ -188,4 +220,34 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

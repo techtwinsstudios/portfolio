@@ -35,79 +35,130 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-container bg-black">
+    <section id="contact" className="section-container bg-black relative overflow-hidden">
+      {/* Animated Background */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 0.05 }}
+        transition={{ duration: 1 }}
         viewport={{ once: true }}
-        className="text-center mb-16"
+        className="absolute inset-0 pointer-events-none"
       >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">Let's Collaborate</h2>
-        <p className="text-white/70 text-lg max-w-3xl mx-auto">
-          Ready to transform your ideas into intelligent solutions? Get in touch with us today.
-        </p>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00FFD1]/20 rounded-full blur-3xl" />
       </motion.div>
 
-      <div className="max-w-4xl mx-auto">
-        <motion.form
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, amount: 0.3 }}
+        className="text-center mb-16 relative z-10"
+      >
+        <motion.h2 
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-bold mb-4 gradient-text"
+        >
+          Let's Collaborate
+        </motion.h2>
+        <motion.p 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-white/70 text-lg max-w-3xl mx-auto"
+        >
+          Ready to transform your ideas into intelligent solutions? Get in touch with us today.
+        </motion.p>
+      </motion.div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
+        <motion.form
+          initial={{ opacity: 0, y: 80 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true, amount: 0.3 }}
           onSubmit={handleSubmit}
           className="glow-card p-8 md:p-12 space-y-6"
         >
           <div className="grid md:grid-cols-2 gap-6">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               <label className="block text-white/80 mb-2 text-sm font-medium">Name</label>
-              <input
+              <motion.input
+                whileFocus={{ scale: 1.02, borderColor: '#00FFD1' }}
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-colors duration-300"
+                className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-all duration-300"
                 placeholder="Your name"
               />
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               <label className="block text-white/80 mb-2 text-sm font-medium">Email</label>
-              <input
+              <motion.input
+                whileFocus={{ scale: 1.02, borderColor: '#00FFD1' }}
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-colors duration-300"
+                className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-all duration-300"
                 placeholder="your@email.com"
               />
-            </div>
+            </motion.div>
           </div>
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <label className="block text-white/80 mb-2 text-sm font-medium">Message</label>
-            <textarea
+            <motion.textarea
+              whileFocus={{ scale: 1.02, borderColor: '#00FFD1' }}
               name="message"
               value={formData.message}
               onChange={handleChange}
               required
               rows="6"
-              className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-colors duration-300 resize-none"
+              className="w-full bg-white/5 border border-white/20 text-white px-4 py-3 focus:outline-none focus:border-[#00FFD1] transition-all duration-300 resize-none"
               placeholder="Tell us about your project..."
             />
-          </div>
-          <button
+          </motion.div>
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 255, 209, 0.5)' }}
+            whileTap={{ scale: 0.95 }}
             type="submit"
             className="btn-primary w-full md:w-auto"
           >
             Send Message
             <Send size={20} />
-          </button>
+          </motion.button>
 
           {submitted && (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 10, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ type: 'spring', stiffness: 200 }}
               className="text-[#00FFD1] text-center font-medium"
             >
               Thank you! We'll get back to you soon.
@@ -116,21 +167,33 @@ const ContactSection = () => {
         </motion.form>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
           viewport={{ once: true }}
           className="flex justify-center gap-6 mt-12"
         >
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/20 flex items-center justify-center hover:border-[#00FFD1] hover:bg-[#00FFD1]/10 transition-all duration-300">
-            <Github size={24} className="text-white/70 hover:text-[#00FFD1] transition-colors" />
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/20 flex items-center justify-center hover:border-[#00FFD1] hover:bg-[#00FFD1]/10 transition-all duration-300">
-            <Linkedin size={24} className="text-white/70 hover:text-[#00FFD1] transition-colors" />
-          </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/20 flex items-center justify-center hover:border-[#00FFD1] hover:bg-[#00FFD1]/10 transition-all duration-300">
-            <Twitter size={24} className="text-white/70 hover:text-[#00FFD1] transition-colors" />
-          </a>
+          {[Github, Linkedin, Twitter].map((Icon, index) => (
+            <motion.a
+              key={index}
+              href={index === 0 ? 'https://github.com' : index === 1 ? 'https://linkedin.com' : 'https://twitter.com'}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.9 + index * 0.1, duration: 0.4, type: 'spring' }}
+              viewport={{ once: true }}
+              whileHover={{ 
+                scale: 1.2, 
+                rotate: 360,
+                boxShadow: '0 0 20px rgba(0, 255, 209, 0.5)',
+                transition: { duration: 0.3 }
+              }}
+              className="w-12 h-12 bg-white/5 border border-white/20 flex items-center justify-center hover:border-[#00FFD1] hover:bg-[#00FFD1]/10 transition-all duration-300"
+            >
+              <Icon size={24} className="text-white/70" />
+            </motion.a>
+          ))}
         </motion.div>
       </div>
     </section>
