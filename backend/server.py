@@ -80,6 +80,51 @@ async def get_status_checks():
     
     return status_checks
 
+# Contact Form Endpoints
+@api_router.post("/contact", response_model=Contact)
+async def create_contact(contact_data: ContactCreate):
+    """
+    Create a new contact submission from the contact form
+    """
+    try:
+        contact_dict = contact_data.model_dump()
+        contact_obj = Contact(**contact_dict)
+        
+        # Convert to dict and serialize datetime to ISO string for MongoDB
+        doc = contact_obj.model_dump()
+        doc['timestamp'] = doc['timestamp'].isoformat()
+        
+        # Insert into MongoDB
+        result = await db.contacts.insert_one(doc)
+        
+        if result.inserted_id:
+            logger.info(f"New contact submission from {contact_obj.email}")
+            return contact_obj
+        else:
+            raise HTTPException(status_code=500, detail="Failed to save contact")
+    except Exception as e:
+        logger.error(f"Error saving contact: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/contacts", response_model=List[Contact])
+async def get_contacts():
+    """
+    Get all contact submissions (admin endpoint)
+    """
+    try:
+        # Exclude MongoDB's _id field from the query results
+        contacts = await db.contacts.find({}, {"_id": 0}).sort("timestamp", -1).to_list(1000)
+        
+        # Convert ISO string timestamps back to datetime objects
+        for contact in contacts:
+            if isinstance(contact['timestamp'], str):
+                contact['timestamp'] = datetime.fromisoformat(contact['timestamp'])
+        
+        return contacts
+    except Exception as e:
+        logger.error(f"Error fetching contacts: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Include the router in the main app
 app.include_router(api_router)
 
