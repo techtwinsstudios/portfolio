@@ -106,22 +106,22 @@ export const mockTechStack = [
 export const mockTestimonials = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    role: "CTO at DataFlow Inc.",
+    name: "Mr. Bhaduri",
+    role: "Sr. Consultant",
     content: "Tech Twins delivered an exceptional ML model that increased our prediction accuracy by 40%. Their expertise in deep learning is unmatched.",
-    avatar: "https://i.pravatar.cc/150?img=1"
+    avatar: "https://theforage.wpengine.com/wp-content/uploads/2022/09/management-consultant-1536x1024.jpg"
   },
   {
     id: 2,
     name: "Michael Chen",
-    role: "Product Manager at NeuralSoft",
-    content: "The full-stack solution they built for us was scalable, performant, and beautifully designed. Highly recommend for any AI project.",
-    avatar: "https://i.pravatar.cc/150?img=3"
+    role: "Startup Founder",
+    content: "The full-stack solution they built for us was scalable, performant, and beautifully designed. Highly recommend for any AI Startup.",
+    avatar: "https://yt3.googleusercontent.com/g8a2ZbmEm5sedbAMLbhrQ8f2c6w2X_6tar-EYUfEwT4JPhJjHWyRchfd2MMHrCY19ipTH-sluw=s900-c-k-c0x00ffffff-no-rj"
   },
   {
     id: 3,
     name: "Emily Rodriguez",
-    role: "CEO at AutomateAI",
+    role: " AutomateAI",
     content: "Working with Tech Twins was a game-changer. Their reinforcement learning system revolutionized our automation pipeline.",
     avatar: "https://i.pravatar.cc/150?img=5"
   }
